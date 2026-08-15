@@ -13,6 +13,7 @@
 **An Industrial-Grade, High-Precision Smart Liquid Dispensing Solution with Closed-Loop PID Flow Regulation, Multi-Sensor Fusion, Active Dynamic Braking, and Real-Time IoT Cloud Telemetry.**
 
 [Overview](#-overview) •
+[Product Showcase & Demo](#-product-showcase--demo) •
 [Key Engineering Highlights](#-key-engineering-highlights) •
 [System Architecture](#-system-architecture) •
 [Circuit & Schematics](#-circuit--schematics) •
@@ -31,9 +32,29 @@ The **Smart Liquid & Beverage Dispensing IoT System** is a complete embedded mec
 
 Powered by an **ESP32 Dual-Core microcontroller**, the system combines discrete **PID closed-loop motor control**, **hardware-interrupt flow sensing**, and **active dynamic reverse braking** to achieve exact milliliter accuracy without post-drip overshoot. The machine communicates in real-time with **HiveMQ Cloud Broker** via secure TLS/WSS protocols, synchronizing all dispensing transactions with a modern **Web POS & Analytics Dashboard**.
 
+---
+
+## 🎬 Product Showcase & Demo
+
 <div align="center">
-  <img src="docs/images/circuit_schematic.png" alt="Circuit Schematic" width="85%"/>
-  <p><em>Figure 1: Full Electronic Schematic Diagram & Pinout Connections</em></p>
+  <table>
+    <tr>
+      <td align="center" width="50%">
+        <img src="docs/images/product_hardware_photo.jpg" alt="Smart Drink Dispenser Hardware Prototype" width="100%"/>
+        <br/>
+        <b>📸 Real Hardware Prototype Assembly</b>
+      </td>
+      <td align="center" width="50%">
+        <a href="docs/videos/demo_dispensing_150ml.mp4">
+          <img src="docs/images/system_prototype.png" alt="Demo Video Preview" width="100%"/>
+        </a>
+        <br/>
+        <b>▶️ <a href="docs/videos/demo_dispensing_150ml.mp4">Watch Dispensing Demo (150ml Cup)</a></b>
+      </td>
+    </tr>
+  </table>
+  
+  <p><em>Check out the full 150ml dispensing video demonstration: <a href="docs/videos/demo_dispensing_150ml.mp4"><code>docs/videos/demo_dispensing_150ml.mp4</code></a></em></p>
 </div>
 
 ---
@@ -95,6 +116,15 @@ graph TD
     FSM <-->|MQTTS Port 8883| BROKER
     BROKER <-->|WSS Port 8884| DASH
 ```
+
+---
+
+## 📐 Circuit & Schematics
+
+<div align="center">
+  <img src="docs/images/circuit_schematic.png" alt="Circuit Schematic" width="85%"/>
+  <p><em>Figure 2: Full Electronic Schematic Diagram & Pinout Connections</em></p>
+</div>
 
 ---
 
@@ -184,8 +214,11 @@ Smart-Drink-Dispenser-IoT/
 │   └── ISSUE_TEMPLATE/            # Standardized bug and feature templates
 ├── docs/
 │   ├── images/                    # High-resolution schematics and photos
-│   │   ├── circuit_schematic.png
-│   │   └── system_prototype.png
+│   │   ├── product_hardware_photo.jpg  # Actual hardware prototype photo
+│   │   ├── circuit_schematic.png       # Complete electronic schematic
+│   │   └── system_prototype.png        # System CAD/prototype snapshot
+│   ├── videos/                    # Operational video demonstrations
+│   │   └── demo_dispensing_150ml.mp4   # 150ml dispensing video demo
 │   ├── schematics/                # Editable Draw.io diagrams
 │   │   ├── system_architecture.drawio
 │   │   ├── firmware_architecture.drawio
