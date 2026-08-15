@@ -1,0 +1,24 @@
+﻿name: Embedded Firmware & Docs CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  verify-documentation:
+    name: Validate Markdown & Schematics
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Verify Docs Presence
+        run: |
+          test -f README.md
+          test -f docs/ARCHITECTURE.md
+          test -f docs/HARDWARE_SETUP.md
+          test -f docs/API_MQTT.md
+          test -f firmware/src/config.example.h
+          echo "All critical documentation files verified successfully!"

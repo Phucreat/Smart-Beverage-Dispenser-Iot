@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DrinkFlow — Hệ Thống Giám Sát Chiết Xuất</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mqtt/4.3.7/mqtt.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#080c18;--surface:#0f1626;--surface2:#162033;--surface3:#1e2d45;
+  --border:#2a3f5f;--border-light:#1a2a42;
+  --accent:#f59e0b;--accent-glow:rgba(245,158,11,.15);
+  --cyan:#06b6d4;--cyan-glow:rgba(6,182,212,.15);
+  --purple:#a78bfa;--success:#10b981;--danger:#ef4444;--warning:#f59e0b;
+  --text:#e2e8f0;--text-muted:#64748b;--text-dim:#94a3b8;
+  --font:'Sora',sans-serif;--mono:'JetBrains Mono',monospace;
+  --r:12px;--r-sm:8px;--shadow:0 8px 32px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* ══════════════════ LOGIN ══════════════════ */
+#login-page{
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;position:relative;overflow:hidden;
+}
+#login-page::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 25% 35%,rgba(245,158,11,.06) 0%,transparent 55%),
+             radial-gradient(ellipse at 75% 65%,rgba(6,182,212,.06) 0%,transparent 55%);
+  animation:bgPulse 10s ease infinite alternate;
+}
+@keyframes bgPulse{from{transform:scale(1)}to{transform:scale(1.08) rotate(3deg)}}
+.login-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  padding:48px 40px;width:420px;position:relative;z-index:1;
+  box-shadow:0 0 80px rgba(245,158,11,.07),var(--shadow);
+  animation:fadeUp .5s ease;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.login-logo{text-align:center;margin-bottom:36px}
+.brand{font-size:30px;font-weight:800;letter-spacing:-1px}
+.brand span{color:var(--accent)}
+.tagline{font-size:11px;color:var(--text-muted);margin-top:6px;letter-spacing:2.5px;text-transform:uppercase}
+.login-divider{height:1px;background:var(--border);margin:24px 0}
+.login-hint{font-size:11px;color:var(--text-muted);line-height:1.8;
+  background:var(--surface2);padding:10px 14px;border-radius:var(--r-sm);margin-bottom:20px}
+.login-hint strong{color:var(--accent);font-family:var(--mono)}
+
+/* ── FORMS ── */
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:11px;font-weight:700;color:var(--text-muted);
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
+.fg input,.fg select{
+  width:100%;background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--r-sm);padding:12px 16px;color:var(--text);
+  font-family:var(--font);font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.fg input:focus,.fg select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:11px 18px;
+  border-radius:var(--r-sm);font-family:var(--font);font-size:13px;
+  font-weight:600;cursor:pointer;border:none;transition:all .18s;text-decoration:none;
+}
+.btn-primary{background:var(--accent);color:#000;width:100%;justify-content:center;font-size:15px;padding:14px}
+.btn-primary:hover{background:#d68f00;transform:translateY(-1px);box-shadow:0 8px 24px rgba(245,158,11,.3)}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--surface3);border-color:var(--accent)}
+.btn-success{background:rgba(16,185,129,.12);color:var(--success);border:1px solid rgba(16,185,129,.3)}
+.btn-success:hover{background:var(--success);color:#000}
+.btn-danger{background:rgba(239,68,68,.12);color:var(--danger);border:1px solid rgba(239,68,68,.3)}
+.btn-danger:hover{background:var(--danger);color:#fff}
+.btn-cyan{background:var(--cyan-glow);color:var(--cyan);border:1px solid rgba(6,182,212,.3)}
+.btn-cyan:hover{background:var(--cyan);color:#000}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-xs{padding:4px 9px;font-size:11px}
+
+.error-box{
+  background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);
+  color:var(--danger);padding:10px 14px;border-radius:var(--r-sm);
+  font-size:13px;margin-bottom:14px;display:none;
+}
+
+/* ══════════════════ APP LAYOUT ══════════════════ */
+#main-app{display:none;height:100vh;overflow:hidden}
+.app-layout{display:grid;grid-template-columns:230px 1fr;grid-template-rows:54px 1fr;height:100vh}
+
+/* ── TOPBAR ── */
+.topbar{
+  grid-column:1/-1;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:100;
+}
+.topbar-brand{display:flex;align-items:center;gap:12px}
+.topbar-logo{font-size:19px;font-weight:800;letter-spacing:-.5px}
+.topbar-logo span{color:var(--accent)}
+.shop-name{font-size:12px;color:var(--text-muted);font-weight:500;
+  padding:3px 10px;background:var(--surface2);border-radius:20px;border:1px solid var(--border)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+
+.mqtt-pill{
+  display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;
+  font-size:11px;font-weight:700;font-family:var(--mono);transition:all .3s;
+}
+.mqtt-pill.connected{background:rgba(16,185,129,.1);color:var(--success);border:1px solid rgba(16,185,129,.25)}
+.mqtt-pill.connecting{background:rgba(245,158,11,.1);color:var(--warning);border:1px solid rgba(245,158,11,.25)}
+.mqtt-pill.disconnected{background:rgba(239,68,68,.1);color:var(--danger);border:1px solid rgba(239,68,68,.25)}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+.dot.blink{animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.user-pill{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:var(--r-sm);cursor:default}
+.u-avatar{width:28px;height:28px;border-radius:8px;background:var(--accent);color:#000;
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.u-avatar.mgr{background:var(--cyan)}
+.u-avatar.staff{background:var(--purple)}
+.u-name{font-size:13px;font-weight:600}
+.u-role{font-size:10px;color:var(--text-muted)}
+.logout-btn{padding:6px 13px;border-radius:var(--r-sm);background:transparent;
+  border:1px solid var(--border);color:var(--text-muted);cursor:pointer;
+  font-size:12px;font-family:var(--font);transition:all .2s}
+.logout-btn:hover{border-color:var(--danger);color:var(--danger)}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  background:var(--surface);border-right:1px solid var(--border);
+  padding:12px 8px;overflow-y:auto;
+}
+.nav-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--text-muted);padding:12px 10px 5px;display:block}
+.nav-item{
+  display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:var(--r-sm);
+  cursor:pointer;transition:all .15s;color:var(--text-muted);font-size:13px;
+  font-weight:500;margin-bottom:2px;user-select:none;
+}
+.nav-item:hover{background:var(--surface2);color:var(--text)}
+.nav-item.active{background:var(--accent-glow);color:var(--accent);border:1px solid rgba(245,158,11,.2)}
+.nav-icon{font-size:15px;width:18px;text-align:center;flex-shrink:0}
+.nav-divider{height:1px;background:var(--border);margin:8px 0}
+.sidebar-device{
+  margin:12px 4px 0;padding:12px;background:var(--surface2);
+  border-radius:var(--r-sm);border:1px solid var(--border);
+}
+.sidebar-device-label{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px}
+.sidebar-device-val{font-family:var(--mono);font-size:11px;color:var(--cyan);margin-top:2px;word-break:break-all}
+.last-seen{font-size:10px;color:var(--text-muted);margin-top:6px}
+
+/* ── CONTENT ── */
+.content{overflow-y:auto;padding:22px 24px;background:var(--bg)}
+.page{display:none}
+.page.active{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.page-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px}
+.page-title{font-size:21px;font-weight:700;letter-spacing:-.3px}
+.page-sub{font-size:13px;color:var(--text-muted);margin-top:3px}
+
+/* ── STATS GRID ── */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:20px}
+.stat-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:18px 20px;position:relative;overflow:hidden;transition:border-color .2s;
+}
+.stat-card:hover{border-color:rgba(245,158,11,.4)}
+.stat-card::after{
+  content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;
+  border-radius:50%;background:var(--accent-glow);
+}
+.stat-card.c{--c:var(--cyan-glow)}
+.stat-card.c::after{background:var(--cyan-glow)}
+.stat-card.g::after{background:rgba(16,185,129,.1)}
+.stat-card.p::after{background:rgba(167,139,250,.1)}
+.stat-lbl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:8px}
+.stat-val{font-size:28px;font-weight:800;font-family:var(--mono);letter-spacing:-1px;line-height:1}
+.stat-unit{font-size:13px;font-weight:400;color:var(--text-muted);margin-left:3px}
+.stat-chg{font-size:11px;margin-top:7px;color:var(--text-muted)}
+.stat-chg.up{color:var(--success)}.stat-chg.dn{color:var(--danger)}
+
+/* ── CARDS ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:16px}
+.card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-title{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-dim)}
+.card-badge{font-size:11px;padding:3px 9px;border-radius:10px;background:var(--surface2);color:var(--text-muted)}
+
+/* ── GRID LAYOUTS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.chart-wrap{position:relative}
+.chart-wrap canvas{max-height:220px}
+
+/* ── ACTIVITY FEED ── */
+.feed{display:flex;flex-direction:column;gap:7px;max-height:300px;overflow-y:auto}
+.feed-item{
+  display:flex;align-items:center;gap:10px;padding:9px 13px;
+  background:var(--surface2);border-radius:var(--r-sm);border-left:3px solid var(--accent);
+  animation:slideIn .3s ease;
+}
+.feed-item.s{border-left-color:var(--purple)}
+.feed-item.m{border-left-color:var(--cyan)}
+.feed-item.l{border-left-color:var(--accent)}
+.feed-item.x{border-left-color:var(--success)}
+@keyframes slideIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+.feed-vol{font-family:var(--mono);font-weight:700;font-size:14px;min-width:62px}
+.feed-time{font-size:11px;color:var(--text-muted);font-family:var(--mono);margin-left:auto;white-space:nowrap}
+.badge{font-size:10px;padding:2px 7px;border-radius:6px;font-weight:700;text-transform:uppercase}
+.badge-s{background:rgba(167,139,250,.15);color:var(--purple)}
+.badge-m{background:var(--cyan-glow);color:var(--cyan)}
+.badge-l{background:var(--accent-glow);color:var(--accent)}
+.badge-x{background:rgba(16,185,129,.15);color:var(--success)}
+
+/* ── SIZE BARS ── */
+.szbar{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.szbar-row{display:flex;align-items:center;gap:9px}
+.szbar-lbl{font-size:11px;font-weight:700;width:28px;text-align:center;font-family:var(--mono)}
+.szbar-track{flex:1;height:7px;background:var(--surface2);border-radius:4px;overflow:hidden}
+.szbar-fill{height:100%;border-radius:4px;transition:width .6s ease}
+.szbar-n{font-size:11px;font-family:var(--mono);color:var(--text-muted);min-width:28px;text-align:right}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r-sm)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+thead th{background:var(--surface2);padding:11px 15px;text-align:left;
+  font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;
+  color:var(--text-muted);white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--border-light);transition:background .12s}
+tbody tr:hover{background:var(--surface2)}
+tbody td{padding:11px 15px;color:var(--text-dim)}
+
+/* ── FILTER BAR ── */
+.filter-bar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.filter-bar input,.filter-bar select{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:7px 11px;color:var(--text);font-family:var(--font);font-size:12.5px;outline:none;
+}
+.filter-bar input:focus,.filter-bar select:focus{border-color:var(--accent)}
+
+/* ── FORM ROWS (config) ── */
+.fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:14px}
+.fc label{display:block;font-size:11px;font-weight:700;color:var(--text-muted);
+  text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.fc input,.fc select,.fc textarea{
+  width:100%;background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--r-sm);padding:10px 13px;color:var(--text);
+  font-family:var(--font);font-size:13.5px;outline:none;transition:border-color .2s;
+}
+.fc input:focus,.fc select:focus,.fc textarea:focus{border-color:var(--accent)}
+
+/* ── ALERT ── */
+.alert{padding:11px 15px;border-radius:var(--r-sm);font-size:13px;margin-bottom:14px;
+  display:flex;align-items:center;gap:9px}
+.alert-w{background:rgba(245,158,11,.09);border:1px solid rgba(245,158,11,.3);color:var(--warning)}
+.alert-ok{background:rgba(16,185,129,.09);border:1px solid rgba(16,185,129,.3);color:var(--success)}
+.alert-info{background:var(--cyan-glow);border:1px solid rgba(6,182,212,.3);color:var(--cyan)}
+
+/* ── USER CARDS ── */
+.user-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.user-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:18px;display:flex;align-items:center;gap:14px;transition:border-color .2s;
+}
+.user-card:hover{border-color:rgba(245,158,11,.3)}
+.ua-big{width:46px;height:46px;border-radius:12px;background:var(--accent);color:#000;
+  display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;flex-shrink:0}
+.ua-big.m{background:var(--cyan)}.ua-big.s{background:var(--purple);color:#fff}
+.uc-info{flex:1;min-width:0}
+.uc-name{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uc-user{font-size:11px;color:var(--text-muted);font-family:var(--mono);margin-top:1px}
+.role-pill{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;
+  padding:2px 8px;border-radius:5px;display:inline-block;margin-top:5px}
+.rp-owner{background:var(--accent-glow);color:var(--accent);border:1px solid rgba(245,158,11,.25)}
+.rp-manager{background:var(--cyan-glow);color:var(--cyan);border:1px solid rgba(6,182,212,.25)}
+.rp-staff{background:rgba(167,139,250,.1);color:var(--purple);border:1px solid rgba(167,139,250,.25)}
+.uc-actions{display:flex;flex-direction:column;gap:5px}
+
+/* ── MODAL ── */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:1000;
+  display:none;align-items:center;justify-content:center;backdrop-filter:blur(5px);
+}
+.overlay.open{display:flex}
+.modal{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:26px;width:480px;max-width:92vw;box-shadow:var(--shadow);
+  animation:fadeUp .25s ease;
+}
+.modal-title{font-size:17px;font-weight:700;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.modal-footer{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+
+/* ── TOAST ── */
+.toast-box{position:fixed;bottom:22px;right:22px;z-index:9999;display:flex;flex-direction:column;gap:9px}
+.toast{
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:12px 16px;font-size:13px;box-shadow:var(--shadow);
+  animation:toastIn .3s ease;display:flex;align-items:center;gap:10px;min-width:230px;
+}
+.toast.ok{border-left:3px solid var(--success)}
+.toast.err{border-left:3px solid var(--danger)}
+.toast.inf{border-left:3px solid var(--cyan)}
+@keyframes toastIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+
+/* ── EMPTY ── */
+.empty{text-align:center;padding:50px 20px;color:var(--text-muted)}
+.empty .ei{font-size:40px;margin-bottom:12px}
+.empty p{font-size:13px}
+
+/* ── DEVICE STATUS PANEL ── */
+.device-status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:20px}
+.ds-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px;text-align:center}
+.ds-icon{font-size:24px;margin-bottom:5px}
+.ds-val{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--text)}
+.ds-lbl{font-size:10px;color:var(--text-muted);margin-top:2px;text-transform:uppercase;letter-spacing:.8px}
+
+/* ── REVENUE HIGHLIGHT ── */
+.rev-highlight{
+  background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(6,182,212,.05));
+  border:1px solid rgba(245,158,11,.2);border-radius:var(--r);padding:20px;
+  display:flex;align-items:center;gap:20px;margin-bottom:16px;
+}
+.rev-big{font-size:36px;font-weight:800;font-family:var(--mono);color:var(--accent)}
+.rev-label{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .app-layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .g2,.g3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast-box" id="toastBox"></div>
+
+<!-- ══════════════════════════════ LOGIN PAGE ══════════════════════════════ -->
+<div id="login-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="brand">Drink<span>Flow</span></div>
+      <div class="tagline">Smart Dispenser Management</div>
+    </div>
+    <div class="login-hint">
+      Tài khoản mặc định:<br>
+      <strong>admin</strong> / Admin@123 (Chủ cửa hàng)<br>
+      <strong>quanly</strong> / Mgr@123 (Quản lý)<br>
+      <strong>nhanvien</strong> / Staff@123 (Nhân viên)
+    </div>
+    <div class="error-box" id="loginErr"></div>
+    <div class="fg"><label>Tên đăng nhập</label>
+      <input type="text" id="loginUser" placeholder="Nhập tên đăng nhập" autocomplete="username"></div>
+    <div class="fg"><label>Mật khẩu</label>
+      <input type="password" id="loginPass" placeholder="Nhập mật khẩu" autocomplete="current-password"></div>
+    <button class="btn btn-primary" onclick="doLogin()">🔐 Đăng nhập</button>
+    <div style="text-align:center;margin-top:18px;font-size:10.5px;color:var(--text-muted)">Phiên đăng nhập được mã hóa SHA-256</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ MAIN APP ══════════════════════════════ -->
+<div id="main-app">
+<div class="app-layout">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-brand">
+      <div class="topbar-logo">Drink<span>Flow</span></div>
+      <div class="shop-name" id="shopNameTop">Cửa hàng</div>
+    </div>
+    <div class="topbar-right">
+      <div class="mqtt-pill connecting" id="mqttPill">
+        <div class="dot blink"></div><span id="mqttTxt">Đang kết nối...</span>
+      </div>
+      <div class="user-pill">
+        <div class="u-avatar" id="uAvatar">A</div>
+        <div><div class="u-name" id="uName">Admin</div><div class="u-role" id="uRole">Owner</div></div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">Đăng xuất</button>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <span class="nav-label">Tổng quan</span>
+    <div class="nav-item active" onclick="goPage('dashboard',this)"><span class="nav-icon">📊</span>Dashboard</div>
+    <div class="nav-divider"></div>
+    <span class="nav-label">Dữ liệu</span>
+    <div class="nav-item" onclick="goPage('history',this)"><span class="nav-icon">📋</span>Lịch sử giao dịch</div>
+    <div class="nav-item" onclick="goPage('reports',this)"><span class="nav-icon">📈</span>Báo cáo & Thống kê</div>
+    <div id="navMgr" style="display:none">
+      <div class="nav-divider"></div>
+      <span class="nav-label">Quản lý</span>
+      <div class="nav-item" onclick="goPage('config',this)"><span class="nav-icon">⚙️</span>Cấu hình thiết bị</div>
+      <div class="nav-item" onclick="goPage('revenue',this)"><span class="nav-icon">💰</span>Doanh thu & Giá</div>
+    </div>
+    <div id="navOwner" style="display:none">
+      <div class="nav-divider"></div>
+      <span class="nav-label">Hệ thống</span>
+      <div class="nav-item" onclick="goPage('users',this)"><span class="nav-icon">👥</span>Quản lý tài khoản</div>
+    </div>
+    <div class="sidebar-device">
+      <div class="sidebar-device-label">Thiết bị MQTT</div>
+      <div class="sidebar-device-val">HiveMQ Cloud</div>
+      <div class="last-seen" id="lastSeenSidebar">Chưa nhận dữ liệu</div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ── DASHBOARD ── -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-hdr">
+        <div><div class="page-title">Dashboard</div><div class="page-sub" id="dashSub">Tổng quan hoạt động hôm nay</div></div>
+        <button class="btn btn-secondary btn-sm" onclick="refreshDash()">🔄 Làm mới</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-lbl">🥤 Cốc hôm nay</div>
+          <div class="stat-val" id="sToday">0<span class="stat-unit">cốc</span></div>
+          <div class="stat-chg" id="sTodayChg">—</div>
+        </div>
+        <div class="stat-card c">
+          <div class="stat-lbl">💧 Tổng lượng hôm nay</div>
+          <div class="stat-val" id="sVol">0<span class="stat-unit">ml</span></div>
+          <div class="stat-chg" id="sVolChg">—</div>
+        </div>
+        <div class="stat-card g">
+          <div class="stat-lbl">📅 Cốc tháng này</div>
+          <div class="stat-val" id="sMonth">0<span class="stat-unit">cốc</span></div>
+          <div class="stat-chg" id="sMonthSub">tháng hiện tại</div>
+        </div>
+        <div class="stat-card p">
+          <div class="stat-lbl">💰 Doanh thu hôm nay</div>
+          <div class="stat-val" id="sRev">0<span class="stat-unit">đ</span></div>
+          <div class="stat-chg" id="sRevChg">—</div>
+        </div>
+      </div>
+
+      <div class="g2">
+        <div class="card">
+          <div class="card-hdr">
+            <div class="card-title">⚡ Hoạt động gần đây</div>
+            <div class="card-badge" id="feedCount">0 sự kiện hôm nay</div>
+          </div>
+          <div class="feed" id="actFeed"><div class="empty"><div class="ei">🔄</div><p>Đang chờ dữ liệu từ thiết bị...</p></div></div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-hdr"><div class="card-title">📊 Phân bổ size hôm nay</div></div>
+            <div class="szbar" id="szBars"><div style="color:var(--text-muted);font-size:12px;text-align:center;padding:14px">Chưa có dữ liệu</div></div>
+            <div class="chart-wrap"><canvas id="cSizePie"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">📉 Xu hướng 7 ngày gần nhất</div></div>
+        <div class="chart-wrap"><canvas id="cWeek" height="160"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ── HISTORY ── -->
+    <div class="page" id="page-history">
+      <div class="page-hdr">
+        <div><div class="page-title">Lịch sử giao dịch</div><div class="page-sub">Toàn bộ các lần chiết xuất đã ghi nhận</div></div>
+      </div>
+      <div class="filter-bar">
+        <input type="date" id="fDate" onchange="renderHistory()">
+        <select id="fSize" onchange="renderHistory()">
+          <option value="">Tất cả size</option>
+          <option value="S">Size S</option><option value="M">Size M</option>
+          <option value="L">Size L</option><option value="custom">Tùy chỉnh</option>
+        </select>
+        <button class="btn btn-secondary btn-sm" onclick="exportCSV()">📥 Xuất CSV</button>
+        <button class="btn btn-danger btn-sm" style="margin-left:auto" onclick="clearHistory()">🗑️ Xóa lịch sử</button>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Thời gian</th><th>Dung tích</th><th>Size</th><th>Trạng thái</th><th>Doanh thu</th></tr></thead>
+            <tbody id="histTbody"><tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted)">Không có dữ liệu</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── REPORTS ── -->
+    <div class="page" id="page-reports">
+      <div class="page-hdr">
+        <div><div class="page-title">Báo cáo & Thống kê</div><div class="page-sub">Phân tích chuyên sâu hoạt động cửa hàng</div></div>
+      </div>
+      <div class="filter-bar">
+        <select id="rptMonth" onchange="renderReports()"></select>
+        <button class="btn btn-secondary btn-sm" onclick="renderReports()">🔍 Xem báo cáo</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-lbl">Tổng cốc tháng</div><div class="stat-val" id="rCups">0<span class="stat-unit">cốc</span></div></div>
+        <div class="stat-card c"><div class="stat-lbl">Tổng lượng tháng</div><div class="stat-val" id="rVol">0<span class="stat-unit">ml</span></div></div>
+        <div class="stat-card g"><div class="stat-lbl">Doanh thu tháng</div><div class="stat-val" id="rRev">0<span class="stat-unit">đ</span></div></div>
+        <div class="stat-card"><div class="stat-lbl">Trung bình / ngày</div><div class="stat-val" id="rAvg">0<span class="stat-unit">cốc</span></div></div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">📊 Số cốc theo ngày</div></div>
+        <div class="chart-wrap"><canvas id="cMonthBar" height="200"></canvas></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-hdr"><div class="card-title">⏰ Phân bổ theo giờ (Giờ cao điểm)</div></div>
+          <div class="chart-wrap"><canvas id="cHour" height="200"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-hdr"><div class="card-title">💧 Tổng lượng (ml) theo ngày</div></div>
+          <div class="chart-wrap"><canvas id="cVolLine" height="200"></canvas></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">🥤 Phân bổ size trong tháng</div></div>
+        <div style="display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center">
+          <canvas id="cSizePieMonth" height="180"></canvas>
+          <div id="sizeStatsTxt"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CONFIG ── -->
+    <div class="page" id="page-config">
+      <div class="page-hdr">
+        <div><div class="page-title">Cấu hình thiết bị</div><div class="page-sub">Cập nhật thông số máy chiết xuất qua MQTT</div></div>
+      </div>
+      <div class="alert alert-w" id="cfgAlert">⚠️ Thiết bị chưa kết nối. Cấu hình sẽ gửi khi kết nối lại.</div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">🥤 Dung tích mặc định (ml)</div></div>
+        <div class="fr">
+          <div class="fc"><label>Size S (ml)</label><input type="number" id="cfgS" min="50" max="2000" placeholder="150"></div>
+          <div class="fc"><label>Size M (ml)</label><input type="number" id="cfgM" min="50" max="2000" placeholder="250"></div>
+          <div class="fc"><label>Size L (ml)</label><input type="number" id="cfgL" min="50" max="2000" placeholder="500"></div>
+        </div>
+        <button class="btn btn-success" onclick="sendCfg()">📡 Gửi cấu hình tới thiết bị</button>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">🏪 Thông tin cửa hàng</div></div>
+        <div class="fr">
+          <div class="fc" style="grid-column:1/-1"><label>Tên cửa hàng</label><input type="text" id="cfgShop" placeholder="Tên cửa hàng của bạn"></div>
+        </div>
+        <button class="btn btn-secondary" onclick="saveShop()">💾 Lưu thông tin</button>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">🛠️ Kiểm tra & Demo</div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-cyan btn-sm" onclick="injectDemo()">🎲 Tạo dữ liệu demo (30 ngày)</button>
+          <button class="btn btn-secondary btn-sm" onclick="simulateFill()">💧 Giả lập 1 lần rót</button>
+        </div>
+        <div style="margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--text-muted);line-height:2">
+          <div>MQTT Server: <span style="color:var(--cyan)">42a0c90648444e53800358eefcb9f21c.s1.eu.hivemq.cloud:8884</span></div>
+          <div>Topic IN: <span style="color:var(--accent)">drink/report</span> &nbsp; Topic OUT: <span style="color:var(--accent)">drink/config</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── REVENUE ── -->
+    <div class="page" id="page-revenue">
+      <div class="page-hdr">
+        <div><div class="page-title">Doanh thu & Giá bán</div><div class="page-sub">Thiết lập giá để tính doanh thu tự động</div></div>
+      </div>
+      <div class="rev-highlight">
+        <div>
+          <div class="rev-label">Doanh thu tháng này</div>
+          <div class="rev-big" id="revMonthBig">0đ</div>
+        </div>
+        <div style="height:60px;width:1px;background:var(--border)"></div>
+        <div>
+          <div class="rev-label">Tổng từ trước đến nay</div>
+          <div class="rev-big" id="revAllBig" style="color:var(--cyan)">0đ</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">💰 Giá bán theo size</div></div>
+        <div class="fr">
+          <div class="fc"><label>Giá Size S (đ)</label><input type="number" id="priceS" min="0" placeholder="VD: 15000"></div>
+          <div class="fc"><label>Giá Size M (đ)</label><input type="number" id="priceM" min="0" placeholder="VD: 25000"></div>
+          <div class="fc"><label>Giá Size L (đ)</label><input type="number" id="priceL" min="0" placeholder="VD: 35000"></div>
+          <div class="fc"><label>Giá tùy chỉnh (đ/ml)</label><input type="number" id="pricePerMl" min="0" step="0.1" placeholder="VD: 60"></div>
+        </div>
+        <button class="btn btn-success" onclick="savePrices()">💾 Lưu bảng giá</button>
+      </div>
+    </div>
+
+    <!-- ── USERS ── -->
+    <div class="page" id="page-users">
+      <div class="page-hdr">
+        <div><div class="page-title">Quản lý tài khoản</div><div class="page-sub">Thêm, xóa và phân quyền người dùng</div></div>
+        <button class="btn btn-success" onclick="openAddUser()">➕ Thêm tài khoản</button>
+      </div>
+      <div class="user-grid" id="userGrid"></div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /app-layout -->
+</div><!-- /main-app -->
+
+<!-- ── USER MODAL ── -->
+<div class="overlay" id="userModal">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle">Thêm tài khoản</div>
+    <div class="fr">
+      <div class="fc"><label>Họ tên</label><input type="text" id="mName" placeholder="Nguyễn Văn A"></div>
+    </div>
+    <div class="fr">
+      <div class="fc"><label>Tên đăng nhập</label><input type="text" id="mUser" placeholder="nguyenvana"></div>
+      <div class="fc"><label>Phân quyền</label>
+        <select id="mRole"><option value="staff">Nhân viên</option><option value="manager">Quản lý</option><option value="owner">Chủ cửa hàng</option></select>
+      </div>
+    </div>
+    <div class="fr">
+      <div class="fc"><label>Mật khẩu</label><input type="password" id="mPass" placeholder="Ít nhất 6 ký tự"></div>
+      <div class="fc"><label>Xác nhận</label><input type="password" id="mPass2" placeholder="Nhập lại mật khẩu"></div>
+    </div>
+    <div class="error-box" id="modalErr"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal()">Hủy</button>
+      <button class="btn btn-success" onclick="saveUser()">💾 Lưu</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════
+//  DrinkFlow Dashboard — Core Application
+// ════════════════════════════════════════════════════
+
+const MQTT_URL  = 'wss://42a0c90648444e53800358eefcb9f21c.s1.eu.hivemq.cloud:8884/mqtt';
+const MQTT_USER = 'pumpwater';
+const MQTT_PASS = 'Phudeptrai1@';
+const T_REPORT  = 'drink/report';
+const T_CONFIG  = 'drink/config';
+
+// ── Crypto ──────────────────────────────────────────
+async function sha256(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str + '_drinkflow_2025'));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+// ── DB (localStorage) ────────────────────────────────
+const DB = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set: (k,v) => localStorage.setItem(k, JSON.stringify(v)),
+  rm:  k => localStorage.removeItem(k),
+
+  users:  ()  => DB.get('df_users') || [],
+  setU:   u   => DB.set('df_users', u),
+  txns:   ()  => DB.get('df_txns') || [],
+  addTxn: t   => { const a = DB.txns(); a.unshift(t); if(a.length>20000)a.pop(); DB.set('df_txns',a); },
+  cfg:    ()  => DB.get('df_cfg') || { sizeS:150, sizeM:250, sizeL:500, shopName:'Cửa hàng của tôi' },
+  setCfg: c   => DB.set('df_cfg', c),
+  prices: ()  => DB.get('df_prices') || { S:15000, M:25000, L:35000, perMl:60 },
+  setPrices:p => DB.set('df_prices', p),
+  session:()  => DB.get('df_session'),
+  setSess:s   => DB.set('df_session', s),
+  clrSess:()  => DB.rm('df_session'),
+
+  async initDefaults() {
+    if (DB.users().length) return;
+    const [h1,h2,h3] = await Promise.all([sha256('Admin@123'),sha256('Mgr@123'),sha256('Staff@123')]);
+    DB.setU([
+      {id:'1',name:'Chủ cửa hàng',username:'admin',   hash:h1,role:'owner',  at:new Date().toISOString()},
+      {id:'2',name:'Quản lý',      username:'quanly',  hash:h2,role:'manager',at:new Date().toISOString()},
+      {id:'3',name:'Nhân viên',    username:'nhanvien',hash:h3,role:'staff',  at:new Date().toISOString()},
+    ]);
+  }
+};
+
+// ── State ────────────────────────────────────────────
+let ME = null, mqttCli = null, mqttOK = false;
+let chartInstances = {};
+
+// ── MQTT ─────────────────────────────────────────────
+function connectMQTT() {
+  setMqttUI('connecting');
+  try {
+    mqttCli = mqtt.connect(MQTT_URL, {
+      username: MQTT_USER, password: MQTT_PASS,
+      clientId: 'DrinkFlowWeb_' + Math.random().toString(16).slice(2,8),
+      reconnectPeriod: 6000, connectTimeout: 12000,
+    });
+    mqttCli.on('connect', () => {
+      mqttOK = true; setMqttUI('connected');
+      mqttCli.subscribe(T_REPORT);
+      updateCfgAlert();
+      toast('✅ Đã kết nối MQTT HiveMQ Cloud', 'ok');
+    });
+    mqttCli.on('offline', () => { mqttOK = false; setMqttUI('disconnected'); updateCfgAlert(); });
+    mqttCli.on('error',   () => { mqttOK = false; setMqttUI('disconnected'); updateCfgAlert(); });
+    mqttCli.on('message', (topic, payload) => {
+      try {
+        const d = JSON.parse(payload.toString());
+        if (topic === T_REPORT && d.volume) handleReport(d);
+      } catch {}
+    });
+  } catch { setMqttUI('disconnected'); }
+}
+
+function setMqttUI(state) {
+  const pill = $('mqttPill'), txt = $('mqttTxt'), dot = pill.querySelector('.dot');
+  pill.className = 'mqtt-pill ' + state;
+  const map = { connected:'✓ MQTT: Kết nối', connecting:'↻ MQTT: Đang kết nối', disconnected:'✗ MQTT: Mất kết nối' };
+  txt.textContent = map[state];
+  dot.className = state === 'connecting' ? 'dot blink' : 'dot';
+}
+
+function handleReport(data) {
+  const cfg = DB.cfg(), prices = DB.prices();
+  const vol = parseInt(data.volume);
+  let size = 'custom';
+  if (vol === cfg.sizeS) size = 'S';
+  else if (vol === cfg.sizeM) size = 'M';
+  else if (vol === cfg.sizeL) size = 'L';
+  const rev = size==='S'?prices.S : size==='M'?prices.M : size==='L'?prices.L : Math.round(vol*prices.perMl);
+  const txn = { id: Date.now()+'', timestamp: new Date().toISOString(), volume: vol, size, status:'success', revenue: rev };
+  DB.addTxn(txn);
+  // Update last seen
+  $('lastSeenSidebar').textContent = 'Lần cuối: ' + fmtTime(new Date());
+  refreshDash();
+  prependFeedItem(txn);
+  toast(`🥤 Đã rót ${vol}ml (Size ${size==='custom'?'Tùy':size})`, 'inf');
+}
+
+// ── Auth ─────────────────────────────────────────────
+async function doLogin() {
+  const u = $('loginUser').value.trim(), p = $('loginPass').value;
+  if (!u || !p) return showLoginErr('Vui lòng nhập đầy đủ thông tin');
+  const h = await sha256(p);
+  const user = DB.users().find(x => x.username === u && x.hash === h);
+  if (!user) return showLoginErr('Tên đăng nhập hoặc mật khẩu không đúng');
+  ME = user;
+  DB.setSess({ userId:user.id });
+  enterApp();
+}
+
+function showLoginErr(msg) {
+  const e = $('loginErr'); e.textContent = msg; e.style.display = 'block';
+}
+
+function doLogout() {
+  DB.clrSess(); ME = null;
+  if (mqttCli) { try { mqttCli.end(); } catch {} }
+  $('main-app').style.display = 'none';
+  $('login-page').style.display = 'flex';
+  Object.values(chartInstances).forEach(c => { try { c.destroy(); } catch {} });
+  chartInstances = {};
+  $('loginUser').value = ''; $('loginPass').value = '';
+  $('loginErr').style.display = 'none';
+}
+
+function enterApp() {
+  $('login-page').style.display = 'none';
+  $('main-app').style.display = 'block';
+
+  // Topbar
+  const rmap = { owner:'Chủ cửa hàng', manager:'Quản lý', staff:'Nhân viên' };
+  const amap = { owner:'', manager:'mgr', staff:'s' };
+  $('uAvatar').textContent = ME.name.charAt(0).toUpperCase();
+  $('uAvatar').className = 'u-avatar ' + amap[ME.role];
+  $('uName').textContent = ME.name;
+  $('uRole').textContent = rmap[ME.role];
+
+  // Nav visibility
+  if (ME.role === 'manager' || ME.role === 'owner') $('navMgr').style.display = 'block';
+  if (ME.role === 'owner') $('navOwner').style.display = 'block';
+
+  // Shop name
+  $('shopNameTop').textContent = DB.cfg().shopName;
+
+  // Connect MQTT
+  connectMQTT();
+
+  // Init all UI
+  refreshDash();
+  renderWeekChart();
+  initFeed();
+  loadCfgForm();
+  loadPricesForm();
+  initMonthSelector();
+  renderUserGrid();
+  refreshRevPage();
+}
+
+// ── Navigation ────────────────────────────────────────
+function goPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  $('page-' + id).classList.add('active');
+  if (el) el.classList.add('active');
+  if (id === 'reports') renderReports();
+  if (id === 'history') renderHistory();
+  if (id === 'config')  updateCfgAlert();
+  if (id === 'revenue') refreshRevPage();
+}
+
+// ── Dashboard ─────────────────────────────────────────
+function refreshDash() {
+  const txns = DB.txns();
+  const today = isoDate(new Date());
+  const monthKey = today.slice(0,7);
+  const yest = isoDate(new Date(Date.now()-86400000));
+
+  const todayT = txns.filter(t => t.timestamp.slice(0,10) === today);
+  const monthT = txns.filter(t => t.timestamp.slice(0,7) === monthKey);
+  const yestT  = txns.filter(t => t.timestamp.slice(0,10) === yest);
+
+  const cToday = todayT.length;
+  const vToday = todayT.reduce((s,t)=>s+t.volume,0);
+  const cMonth = monthT.length;
+  const rToday = todayT.reduce((s,t)=>s+(t.revenue||0),0);
+  const cYest  = yestT.length;
+
+  $('sToday').innerHTML = `${cToday}<span class="stat-unit">cốc</span>`;
+  $('sVol').innerHTML   = `${fmtNum(vToday)}<span class="stat-unit">ml</span>`;
+  $('sMonth').innerHTML = `${cMonth}<span class="stat-unit">cốc</span>`;
+  $('sRev').innerHTML   = `${fmtMoney(rToday)}<span class="stat-unit">đ</span>`;
+  $('feedCount').textContent = `${cToday} lần hôm nay`;
+  $('dashSub').textContent = 'Hôm nay, ' + new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+  if (cYest > 0) {
+    const diff = cToday - cYest, pct = Math.round(diff/cYest*100);
+    $('sTodayChg').textContent = `${diff>=0?'+':''}${pct}% so với hôm qua (${cYest} cốc)`;
+    $('sTodayChg').className = 'stat-chg ' + (diff>=0?'up':'dn');
+  }
+
+  renderSzBars(todayT);
+  renderMiniPie(todayT);
+  renderWeekChart();
+}
+
+function renderSzBars(txns) {
+  const cnt = {S:0,M:0,L:0,custom:0};
+  txns.forEach(t => cnt[t.size] = (cnt[t.size]||0)+1);
+  const total = txns.length || 1;
+  const colors = {S:'#a78bfa',M:'#06b6d4',L:'#f59e0b',custom:'#10b981'};
+  const labels = {S:'S',M:'M',L:'L',custom:'Custom'};
+  const entries = Object.entries(cnt).filter(([,v])=>v>0);
+  if (!entries.length) { $('szBars').innerHTML='<div style="color:var(--text-muted);font-size:12px;text-align:center;padding:14px">Chưa có dữ liệu hôm nay</div>'; return; }
+  $('szBars').innerHTML = entries.map(([k,v])=>`
+    <div class="szbar-row">
+      <div class="szbar-lbl" style="color:${colors[k]}">${labels[k]}</div>
+      <div class="szbar-track"><div class="szbar-fill" style="width:${v/total*100}%;background:${colors[k]}"></div></div>
+      <div class="szbar-n">${v}</div>
+    </div>`).join('');
+}
+
+function renderMiniPie(txns) {
+  const cnt = {S:0,M:0,L:0,custom:0};
+  txns.forEach(t => cnt[t.size]=(cnt[t.size]||0)+1);
+  const entries = Object.entries(cnt).filter(([,v])=>v>0);
+  const colors  = {S:'#a78bfa',M:'#06b6d4',L:'#f59e0b',custom:'#10b981'};
+  const labels  = {S:'Size S',M:'Size M',L:'Size L',custom:'Tùy chỉnh'};
+  mkChart('cSizePie','doughnut',
+    entries.map(([k])=>labels[k]), entries.map(([,v])=>v),
+    entries.map(([k])=>colors[k]), { legend:{pos:'bottom'} }
+  );
+}
+
+function renderWeekChart() {
+  const txns = DB.txns(); const now = new Date();
+  const lbs=[], data=[];
+  for(let i=6;i>=0;i--){
+    const d = new Date(now-i*86400000);
+    lbs.push(d.toLocaleDateString('vi-VN',{weekday:'short',day:'numeric'}));
+    data.push(txns.filter(t=>t.timestamp.slice(0,10)===isoDate(d)).length);
+  }
+  mkChart('cWeek','line',lbs,data,'#f59e0b',{fill:true,tension:.4,label:'Số cốc'});
+}
+
+// ── Activity Feed ─────────────────────────────────────
+function initFeed() {
+  const feed = $('actFeed');
+  const txns = DB.txns().slice(0,8);
+  if (!txns.length) {
+    feed.innerHTML = '<div class="empty"><div class="ei">🔄</div><p>Đang chờ dữ liệu từ thiết bị...</p></div>';
+    return;
+  }
+  feed.innerHTML = '';
+  txns.forEach(t => feed.appendChild(makeFeedEl(t)));
+}
+
+function prependFeedItem(txn) {
+  const feed = $('actFeed');
+  const emp = feed.querySelector('.empty');
+  if (emp) emp.remove();
+  feed.insertBefore(makeFeedEl(txn), feed.firstChild);
+  const items = feed.querySelectorAll('.feed-item');
+  if (items.length > 8) items[items.length-1].remove();
+}
+
+function makeFeedEl(txn) {
+  const sc = txn.size==='S'?'s':txn.size==='M'?'m':txn.size==='L'?'l':'x';
+  const bc = txn.size==='S'?'badge-s':txn.size==='M'?'badge-m':txn.size==='L'?'badge-l':'badge-x';
+  const sl = txn.size==='custom'?'Custom':txn.size;
+  const el = document.createElement('div');
+  el.className = `feed-item ${sc}`;
+  el.innerHTML = `<div class="feed-vol">${txn.volume}ml</div>
+    <span class="badge ${bc}">${sl}</span>
+    <div style="font-size:11px;color:var(--text-muted)">${fmtMoney(txn.revenue||0)}đ</div>
+    <div class="feed-time">${fmtTime(new Date(txn.timestamp))}</div>`;
+  return el;
+}
+
+// ── History ───────────────────────────────────────────
+function renderHistory() {
+  const txns = DB.txns();
+  const df = $('fDate').value, sf = $('fSize').value;
+  let filtered = txns;
+  if (df) filtered = filtered.filter(t=>t.timestamp.slice(0,10)===df);
+  if (sf) filtered = filtered.filter(t=>t.size===sf);
+  const tb = $('histTbody');
+  if (!filtered.length) { tb.innerHTML='<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted)">Không tìm thấy dữ liệu</td></tr>'; return; }
+  const bc = {S:'badge-s',M:'badge-m',L:'badge-l',custom:'badge-x'};
+  const sl = {S:'Size S',M:'Size M',L:'Size L',custom:'Tùy chỉnh'};
+  tb.innerHTML = filtered.map((t,i)=>`<tr>
+    <td style="font-family:var(--mono);color:var(--text-muted)">${filtered.length-i}</td>
+    <td style="font-family:var(--mono)">${fmtDT(new Date(t.timestamp))}</td>
+    <td style="font-weight:700;font-family:var(--mono)">${t.volume} ml</td>
+    <td><span class="badge ${bc[t.size]||'badge-x'}">${sl[t.size]||t.size}</span></td>
+    <td><span style="color:var(--success)">✓ Thành công</span></td>
+    <td style="font-family:var(--mono)">${fmtMoney(t.revenue||0)}đ</td>
+  </tr>`).join('');
+}
+
+function exportCSV() {
+  const txns = DB.txns();
+  const rows = [['#','Thoi gian','Dung tich (ml)','Size','Trang thai','Doanh thu (d)']];
+  txns.forEach((t,i) => rows.push([i+1,t.timestamp,t.volume,t.size,t.status,t.revenue||0]));
+  const csv = rows.map(r=>r.join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download = `drinkflow_${isoDate(new Date())}.csv`; a.click();
+  toast('📥 Đã xuất file CSV','ok');
+}
+
+function clearHistory() {
+  if (!confirm('Xóa toàn bộ lịch sử? Hành động này không thể hoàn tác!')) return;
+  DB.set('df_txns',[]);
+  renderHistory(); refreshDash(); initFeed();
+  toast('🗑️ Đã xóa lịch sử','inf');
+}
+
+// ── Reports ───────────────────────────────────────────
+function initMonthSelector() {
+  const sel = $('rptMonth'); sel.innerHTML='';
+  const now = new Date();
+  for(let i=0;i<6;i++){
+    const d = new Date(now.getFullYear(), now.getMonth()-i, 1);
+    const val = `${d.getFullYear()}-${pad(d.getMonth()+1)}`;
+    const lbl = d.toLocaleDateString('vi-VN',{month:'long',year:'numeric'});
+    sel.innerHTML += `<option value="${val}">${lbl}</option>`;
+  }
+}
+
+function renderReports() {
+  const mk = $('rptMonth').value; if(!mk) return;
+  const [yr,mo] = mk.split('-').map(Number);
+  const txns = DB.txns().filter(t=>t.timestamp.slice(0,7)===mk);
+  const days = new Date(yr,mo,0).getDate();
+
+  const tc = txns.length, tv = txns.reduce((s,t)=>s+t.volume,0);
+  const tr = txns.reduce((s,t)=>s+(t.revenue||0),0);
+  const activeDays = new Set(txns.map(t=>t.timestamp.slice(0,10))).size;
+  const avg = activeDays>0?Math.round(tc/activeDays):0;
+
+  $('rCups').innerHTML = `${tc}<span class="stat-unit">cốc</span>`;
+  $('rVol').innerHTML  = `${fmtNum(tv)}<span class="stat-unit">ml</span>`;
+  $('rRev').innerHTML  = `${fmtMoney(tr)}<span class="stat-unit">đ</span>`;
+  $('rAvg').innerHTML  = `${avg}<span class="stat-unit">cốc</span>`;
+
+  // Daily cups
+  const dlbls = Array.from({length:days},(_,i)=>String(i+1));
+  const dCups = dlbls.map(d=>txns.filter(t=>t.timestamp.slice(0,10)===`${mk}-${pad(+d)}`).length);
+  const dVols = dlbls.map(d=>txns.filter(t=>t.timestamp.slice(0,10)===`${mk}-${pad(+d)}`).reduce((s,t)=>s+t.volume,0));
+
+  mkChart('cMonthBar','bar',dlbls,dCups,'rgba(245,158,11,.75)',{borderR:4,label:'Số cốc'});
+  mkChart('cVolLine','line',dlbls,dVols,'#a78bfa',{fill:true,tension:.4,label:'Tổng ml'});
+
+  // Hourly
+  const hCups = Array(24).fill(0);
+  txns.forEach(t=>{ hCups[new Date(t.timestamp).getHours()]++; });
+  const maxH = Math.max(...hCups,1);
+  mkChart('cHour','bar',Array.from({length:24},(_,i)=>`${i}h`),hCups,
+    hCups.map(v=>`rgba(6,182,212,${.15+v/maxH*.85})`),{label:'Số cốc',borderR:3});
+
+  // Size pie month
+  const cnt = {S:0,M:0,L:0,custom:0};
+  txns.forEach(t=>cnt[t.size]=(cnt[t.size]||0)+1);
+  const ents = Object.entries(cnt).filter(([,v])=>v>0);
+  const clr  = {S:'#a78bfa',M:'#06b6d4',L:'#f59e0b',custom:'#10b981'};
+  const lbl  = {S:'Size S',M:'Size M',L:'Size L',custom:'Tùy chỉnh'};
+  mkChart('cSizePieMonth','doughnut',ents.map(([k])=>lbl[k]),ents.map(([,v])=>v),ents.map(([k])=>clr[k]),{legend:{pos:'right'}});
+
+  const t2 = txns.length||1;
+  $('sizeStatsTxt').innerHTML = ents.map(([k,v])=>`
+    <div style="display:flex;align-items:center;gap:11px;margin-bottom:12px">
+      <div style="width:11px;height:11px;border-radius:3px;background:${clr[k]};flex-shrink:0"></div>
+      <div>
+        <div style="font-size:13px;font-weight:700">${lbl[k]}</div>
+        <div style="font-size:11px;color:var(--text-muted)">${v} cốc · ${Math.round(v/t2*100)}%</div>
+      </div>
+    </div>`).join('') || '<div style="color:var(--text-muted);font-size:13px">Không có dữ liệu</div>';
+}
+
+// ── Config ────────────────────────────────────────────
+function loadCfgForm() {
+  const c = DB.cfg();
+  $('cfgS').value = c.sizeS; $('cfgM').value = c.sizeM; $('cfgL').value = c.sizeL;
+  $('cfgShop').value = c.shopName||'';
+}
+
+function sendCfg() {
+  const S=+$('cfgS').value||150, M=+$('cfgM').value||250, L=+$('cfgL').value||500;
+  const c = DB.cfg(); c.sizeS=S; c.sizeM=M; c.sizeL=L; DB.setCfg(c);
+  if (mqttCli && mqttOK) {
+    mqttCli.publish(T_CONFIG, JSON.stringify({S,M,L}));
+    toast('📡 Đã gửi cấu hình tới thiết bị!','ok');
+  } else {
+    toast('⚠️ Thiết bị offline — đã lưu cục bộ','inf');
+  }
+}
+
+function saveShop() {
+  const name = $('cfgShop').value.trim() || 'Cửa hàng của tôi';
+  const c = DB.cfg(); c.shopName = name; DB.setCfg(c);
+  $('shopNameTop').textContent = name;
+  toast('✅ Đã cập nhật tên cửa hàng','ok');
+}
+
+function updateCfgAlert() {
+  const el = $('cfgAlert'); if(!el) return;
+  if (mqttOK) { el.className='alert alert-ok'; el.textContent='✅ Thiết bị đang kết nối. Cấu hình sẽ gửi ngay lập tức.'; }
+  else        { el.className='alert alert-w';  el.textContent='⚠️ Thiết bị chưa kết nối. Cấu hình sẽ gửi khi kết nối lại.'; }
+}
+
+function injectDemo() {
+  if (!confirm('Tạo ~200 giao dịch mẫu trong 30 ngày? Dữ liệu cũ sẽ được giữ nguyên.')) return;
+  const cfg=DB.cfg(), prices=DB.prices();
+  const sizes=['S','M','L','custom','custom'];
+  const sizeVols={S:cfg.sizeS,M:cfg.sizeM,L:cfg.sizeL};
+  const now=Date.now();
+  for(let i=0;i<200;i++){
+    const size=sizes[Math.floor(Math.random()*sizes.length)];
+    const vol=size==='custom'?Math.round((Math.random()*400+100)/10)*10:sizeVols[size];
+    const rev=size==='S'?prices.S:size==='M'?prices.M:size==='L'?prices.L:Math.round(vol*prices.perMl);
+    const ts=new Date(now - Math.random()*30*86400000 - Math.floor(Math.random()*86400000));
+    DB.addTxn({id:ts.getTime()+'',timestamp:ts.toISOString(),volume:vol,size,status:'success',revenue:rev});
+  }
+  refreshDash(); initFeed();
+  toast('🎲 Đã tạo 200 giao dịch demo','ok');
+}
+
+function simulateFill() {
+  const cfg=DB.cfg();
+  const sizes=['S','M','L'];
+  const size=sizes[Math.floor(Math.random()*3)];
+  const vols={S:cfg.sizeS,M:cfg.sizeM,L:cfg.sizeL};
+  handleReport({volume:vols[size],status:'success'});
+}
+
+// ── Revenue ───────────────────────────────────────────
+function loadPricesForm() {
+  const p=DB.prices();
+  $('priceS').value=p.S||''; $('priceM').value=p.M||''; $('priceL').value=p.L||''; $('pricePerMl').value=p.perMl||'';
+}
+
+function savePrices() {
+  DB.setPrices({S:+$('priceS').value||0,M:+$('priceM').value||0,L:+$('priceL').value||0,perMl:+$('pricePerMl').value||0});
+  toast('✅ Đã lưu bảng giá','ok');
+  refreshRevPage();
+}
+
+function refreshRevPage() {
+  const txns=DB.txns();
+  const mk=isoDate(new Date()).slice(0,7);
+  const monthRev=txns.filter(t=>t.timestamp.slice(0,7)===mk).reduce((s,t)=>s+(t.revenue||0),0);
+  const allRev=txns.reduce((s,t)=>s+(t.revenue||0),0);
+  $('revMonthBig').textContent = fmtMoney(monthRev)+'đ';
+  $('revAllBig').textContent   = fmtMoney(allRev)+'đ';
+}
+
+// ── Users ─────────────────────────────────────────────
+let editUid = null;
+
+function renderUserGrid() {
+  const users=DB.users(), grid=$('userGrid');
+  if(!users.length){grid.innerHTML='<div class="empty"><div class="ei">👥</div><p>Chưa có tài khoản</p></div>';return;}
+  const amap={owner:'',manager:'m',staff:'s'};
+  const rmap={owner:'Chủ cửa hàng',manager:'Quản lý',staff:'Nhân viên'};
+  grid.innerHTML=users.map(u=>`
+    <div class="user-card">
+      <div class="ua-big ${amap[u.role]}">${u.name.charAt(0).toUpperCase()}</div>
+      <div class="uc-info">
+        <div class="uc-name">${u.name}</div>
+        <div class="uc-user">@${u.username}</div>
+        <div class="role-pill rp-${u.role}">${rmap[u.role]}</div>
+      </div>
+      ${u.id!==ME.id?`<div class="uc-actions">
+        <button class="btn btn-secondary btn-xs" onclick="openEditUser('${u.id}')">✏️</button>
+        <button class="btn btn-danger btn-xs" onclick="delUser('${u.id}')">🗑️</button>
+      </div>`:'<div style="font-size:10px;color:var(--text-muted)">Bạn</div>'}
+    </div>`).join('');
+}
+
+function openAddUser() {
+  editUid=null; $('modalTitle').textContent='Thêm tài khoản mới';
+  ['mName','mUser','mPass','mPass2'].forEach(id=>$(id).value='');
+  $('mRole').value='staff'; $('modalErr').style.display='none';
+  $('userModal').classList.add('open');
+}
+
+function openEditUser(id) {
+  const u=DB.users().find(x=>x.id===id); if(!u)return;
+  editUid=id; $('modalTitle').textContent='Chỉnh sửa tài khoản';
+  $('mName').value=u.name; $('mUser').value=u.username; $('mRole').value=u.role;
+  $('mPass').value=''; $('mPass2').value='';
+  $('modalErr').style.display='none'; $('userModal').classList.add('open');
+}
+
+function closeModal() { $('userModal').classList.remove('open'); }
+
+async function saveUser() {
+  const name=$('mName').value.trim(), uname=$('mUser').value.trim();
+  const role=$('mRole').value, pwd=$('mPass').value, pwd2=$('mPass2').value;
+  const err=$('modalErr');
+  err.style.display='none';
+  if(!name||!uname){err.textContent='Vui lòng nhập đầy đủ thông tin';err.style.display='block';return;}
+  const users=DB.users();
+  if(users.find(u=>u.username===uname&&u.id!==editUid)){err.textContent='Tên đăng nhập đã tồn tại';err.style.display='block';return;}
+  if(!editUid&&!pwd){err.textContent='Vui lòng nhập mật khẩu';err.style.display='block';return;}
+  if(pwd&&pwd.length<6){err.textContent='Mật khẩu phải ít nhất 6 ký tự';err.style.display='block';return;}
+  if(pwd&&pwd!==pwd2){err.textContent='Mật khẩu xác nhận không khớp';err.style.display='block';return;}
+  if(editUid){
+    const idx=users.findIndex(u=>u.id===editUid);
+    users[idx].name=name; users[idx].username=uname; users[idx].role=role;
+    if(pwd) users[idx].hash=await sha256(pwd);
+    DB.setU(users); toast('✅ Đã cập nhật tài khoản','ok');
+  } else {
+    users.push({id:Date.now()+'',name,username:uname,hash:await sha256(pwd),role,at:new Date().toISOString()});
+    DB.setU(users); toast('✅ Đã thêm tài khoản mới','ok');
+  }
+  closeModal(); renderUserGrid();
+}
+
+async function delUser(id) {
+  if(!confirm('Xóa tài khoản này?'))return;
+  DB.setU(DB.users().filter(u=>u.id!==id));
+  renderUserGrid(); toast('🗑️ Đã xóa tài khoản','inf');
+}
+
+// ── Chart helpers ────────────────────────────────────
+function mkChart(id, type, labels, data, color, opts={}) {
+  if(chartInstances[id]){try{chartInstances[id].destroy();}catch{}}
+  const ctx=document.getElementById(id); if(!ctx)return;
+  const isArr = Array.isArray(color);
+  const ds = {
+    label: opts.label||'',
+    data,
+    backgroundColor: type==='line'
+      ? (isArr?color:hexToRgba(color,.12))
+      : (isArr?color:hexToRgba(color,.8)),
+    borderColor: isArr?color.map(c=>c.replace(/[\d.]+\)$/,'1)')):color,
+    borderWidth: type==='doughnut'?0:2,
+    fill: opts.fill||false,
+    tension: opts.tension||0,
+    borderRadius: opts.borderR||0,
+    pointBackgroundColor: isArr?color:color,
+    pointRadius: type==='line'?4:0,
+    hoverOffset:5,
+  };
+  const chartOpts = {
+    responsive:true, maintainAspectRatio:false,
+    scales: type==='doughnut'?undefined:{
+      x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#64748b',font:{size:10}}},
+      y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#64748b'},beginAtZero:true},
+    },
+    plugins:{
+      legend: type==='doughnut'
+        ? {position:opts.legend?.pos||'bottom',labels:{color:'#94a3b8',font:{size:11},padding:10}}
+        : {display:false},
+      tooltip:{callbacks:{label:ctx=>{const v=ctx.parsed.y??ctx.parsed;return ` ${fmtNum(v)}`;}}}
+    }
+  };
+  chartInstances[id] = new Chart(ctx,{type,data:{labels,datasets:[ds]},options:chartOpts});
+}
+
+function hexToRgba(hex,a){
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${a})`;
+}
+
+// ── Toast ─────────────────────────────────────────────
+function toast(msg, type='inf') {
+  const t=document.createElement('div'); t.className=`toast ${type}`; t.textContent=msg;
+  $('toastBox').appendChild(t); setTimeout(()=>t.remove(),3200);
+}
+
+// ── Utilities ─────────────────────────────────────────
+const $ = id => document.getElementById(id);
+const isoDate = d => d.toISOString().slice(0,10);
+const pad = n => String(n).padStart(2,'0');
+const fmtNum   = n => (n||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const fmtMoney = n => { if(!n)return '0'; if(n>=1000000)return (n/1000000).toFixed(1)+'tr'; return fmtNum(n); };
+const fmtTime  = d => d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const fmtDT    = d => d.toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+
+// ── Keyboard shortcuts ───────────────────────────────
+document.addEventListener('keydown', e => {
+  if (e.key==='Enter' && $('login-page').style.display!=='none') doLogin();
+});
+
+// ── Boot ──────────────────────────────────────────────
+(async()=>{
+  await DB.initDefaults();
+  const sess = DB.session();
+  if (sess) {
+    const user = DB.users().find(u=>u.id===sess.userId);
+    if(user){ ME=user; enterApp(); return; }
+  }
+  $('login-page').style.display='flex';
+})();
+</script>
+</body>
+</html>

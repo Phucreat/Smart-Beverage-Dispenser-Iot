@@ -1,0 +1,73 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="imH2gM23hrSA8Fxw3XnX">
+    <mxGraphModel dx="1414" dy="823" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-8" edge="1" parent="1" source="ietb9bD80Mvu2RaYn_dr-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;" target="ietb9bD80Mvu2RaYn_dr-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-10" edge="1" parent="1" source="ietb9bD80Mvu2RaYn_dr-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;" target="ietb9bD80Mvu2RaYn_dr-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#a20025;fontColor=#ffffff;strokeColor=#6F0000;" value="Nguồn tổ ong&amp;nbsp;&lt;div&gt;12VDC/5A&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="70" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-9" edge="1" parent="1" source="ietb9bD80Mvu2RaYn_dr-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;" target="ietb9bD80Mvu2RaYn_dr-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#60a917;fontColor=#ffffff;strokeColor=#2D7600;" value="Mạch động lực Cầu H L298N" vertex="1">
+          <mxGeometry height="40" width="100" x="270" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#f0a30a;fontColor=#000000;strokeColor=#BD7000;" value="Động cơ bơm DC MB385" vertex="1">
+          <mxGeometry height="40" width="100" x="420" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-11" edge="1" parent="1" source="ietb9bD80Mvu2RaYn_dr-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;" target="ietb9bD80Mvu2RaYn_dr-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#e51400;fontColor=#ffffff;strokeColor=#B20000;" value="Mạch hạ áp BUCK5V3A" vertex="1">
+          <mxGeometry height="40" width="100" x="270" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-12" edge="1" parent="1" source="ietb9bD80Mvu2RaYn_dr-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;" target="ietb9bD80Mvu2RaYn_dr-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-16" edge="1" parent="1" source="ietb9bD80Mvu2RaYn_dr-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;" target="ietb9bD80Mvu2RaYn_dr-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-17" edge="1" parent="1" source="ietb9bD80Mvu2RaYn_dr-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;" target="ietb9bD80Mvu2RaYn_dr-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-18" edge="1" parent="1" source="ietb9bD80Mvu2RaYn_dr-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;" target="ietb9bD80Mvu2RaYn_dr-15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-20" edge="1" parent="1" source="ietb9bD80Mvu2RaYn_dr-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;" target="ietb9bD80Mvu2RaYn_dr-19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-22" edge="1" parent="1" source="ietb9bD80Mvu2RaYn_dr-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;" target="ietb9bD80Mvu2RaYn_dr-21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#d0cee2;strokeColor=#56517e;" value="Đường nguồn 5VDC" vertex="1">
+          <mxGeometry height="40" width="100" x="420" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#fad9d5;strokeColor=#ae4132;" value="VIN (ESP32)" vertex="1">
+          <mxGeometry height="40" width="100" x="650" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#d0cee2;strokeColor=#56517e;" value="HC-SR04" vertex="1">
+          <mxGeometry height="40" width="100" x="650" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#bac8d3;strokeColor=#23445d;" value="HX711" vertex="1">
+          <mxGeometry height="40" width="100" x="650" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#f8cecc;gradientColor=#ea6b66;strokeColor=#b85450;" value="YF-S401" vertex="1">
+          <mxGeometry height="40" width="100" x="650" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;" value="Buzzer" vertex="1">
+          <mxGeometry height="40" width="100" x="650" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="ietb9bD80Mvu2RaYn_dr-21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="LCD1602" vertex="1">
+          <mxGeometry height="40" width="100" x="650" y="380" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

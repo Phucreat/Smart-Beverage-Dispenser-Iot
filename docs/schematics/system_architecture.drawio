@@ -1,0 +1,138 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="r4T1d42O5YGxKKzsOaJe">
+    <mxGraphModel dx="2350" dy="1742" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-1" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#e51400;fontColor=#ffffff;strokeColor=#B20000;strokeWidth=2;fontStyle=1" value="Hệ thống cơ khí&amp;nbsp;" vertex="1">
+          <mxGeometry height="240" width="180" x="80" y="180" as="geometry">
+            <mxRectangle height="30" width="130" x="180" y="340" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-16" parent="i5n20m3AdK9X5PLWG0Ga-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a0522d;fontColor=#ffffff;strokeColor=#6D1F00;strokeWidth=2;fontStyle=1" value="Hệ thống ống dẫn chất lỏng" vertex="1">
+          <mxGeometry height="40" width="130" x="25" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-17" parent="i5n20m3AdK9X5PLWG0Ga-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b1ddf0;strokeColor=#10739e;strokeWidth=2;fontStyle=1" value="Giá để cốc (Khung bàn cân)" vertex="1">
+          <mxGeometry height="40" width="130" x="25" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-18" parent="i5n20m3AdK9X5PLWG0Ga-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fad9d5;strokeColor=#ae4132;strokeWidth=2;fontStyle=1" value="Hộp nhựa chứa mạch điều khiển" vertex="1">
+          <mxGeometry height="40" width="130" x="25" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-19" parent="i5n20m3AdK9X5PLWG0Ga-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;strokeWidth=2;fontStyle=1" value="Vật chứa thủy lực" vertex="1">
+          <mxGeometry height="40" width="130" x="25" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-3" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#d80073;strokeColor=#A50040;fontColor=#ffffff;strokeWidth=2;fontStyle=1" value="Cơ cấu chấp hành" vertex="1">
+          <mxGeometry height="110" width="180" x="300" y="170" as="geometry">
+            <mxRectangle height="30" width="130" x="180" y="340" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-20" parent="i5n20m3AdK9X5PLWG0Ga-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6a00ff;fontColor=#ffffff;strokeColor=#3700CC;strokeWidth=2;fontStyle=1" value="Động cơ bơm màng DC 12V (MB385)" vertex="1">
+          <mxGeometry height="40" width="140" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-4" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#0050ef;fontColor=#ffffff;strokeColor=#001DBC;strokeWidth=2;fontStyle=1" value="Cảm biến" vertex="1">
+          <mxGeometry height="250" width="200" x="290" y="310" as="geometry">
+            <mxRectangle height="30" width="130" x="180" y="340" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-13" parent="i5n20m3AdK9X5PLWG0Ga-4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1ba1e2;fontColor=#ffffff;strokeColor=#006EAF;strokeWidth=2;fontStyle=1" value="Cảm biến lưu lượng YF-S401" vertex="1">
+          <mxGeometry height="50" width="120" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-14" parent="i5n20m3AdK9X5PLWG0Ga-4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0050ef;fontColor=#ffffff;strokeColor=#001DBC;strokeWidth=2;fontStyle=1" value="Cảm biến siêu âm HC-SR04" vertex="1">
+          <mxGeometry height="50" width="120" x="40" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-15" parent="i5n20m3AdK9X5PLWG0Ga-4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;gradientColor=#7ea6e0;strokeWidth=2;fontStyle=1" value="Cảm biến trọng &lt;br&gt;lượng 1kg" vertex="1">
+          <mxGeometry height="50" width="120" x="40" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-5" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;strokeWidth=2;fontStyle=1" value="Hệ thống điện" vertex="1">
+          <mxGeometry height="280" width="200" x="510" y="170" as="geometry">
+            <mxRectangle height="30" width="130" x="180" y="340" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-10" parent="i5n20m3AdK9X5PLWG0Ga-5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cdeb8b;strokeColor=#36393d;strokeWidth=2;fontStyle=1" value="Nguồn tổ ong 12V (Switching Power Supply)" vertex="1">
+          <mxGeometry height="60" width="120" x="35" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-11" parent="i5n20m3AdK9X5PLWG0Ga-5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#60a917;strokeColor=#2D7600;fontColor=#ffffff;strokeWidth=2;fontStyle=1" value="Mạch lực điều khiển cầu H L298N" vertex="1">
+          <mxGeometry height="60" width="120" x="35" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-12" parent="i5n20m3AdK9X5PLWG0Ga-5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#008a00;fontColor=#ffffff;strokeColor=#005700;strokeWidth=2;fontStyle=1" value="Trạm nối dây" vertex="1">
+          <mxGeometry height="60" width="120" x="35" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-6" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fad7ac;strokeColor=#b46504;strokeWidth=2;fontStyle=1" value="D/A" vertex="1">
+          <mxGeometry height="105" width="200" x="750" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-27" parent="i5n20m3AdK9X5PLWG0Ga-6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fad7ac;strokeColor=#b46504;strokeWidth=2;fontStyle=1" value="&lt;span class=&quot;citation-276&quot; style=&quot;font-family: &amp;quot;Google Sans Text&amp;quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;&quot;&gt;Bộ điều chế độ rộng xung PWM tần số &lt;/span&gt;&lt;span class=&quot;math-inline&quot; data-math=&quot;5\text{ kHz}&quot; data-index-in-node=&quot;92&quot; style=&quot;font-family: &amp;quot;Google Sans Text&amp;quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;&quot;&gt;5kHz&lt;/span&gt;&lt;span class=&quot;citation-276&quot; style=&quot;font-family: &amp;quot;Google Sans Text&amp;quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;&quot;&gt;&amp;nbsp;ngõ ra của vi xử lý&lt;/span&gt;" vertex="1">
+          <mxGeometry height="55" width="150" x="25" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-7" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fad9d5;strokeColor=#ae4132;strokeWidth=2;fontStyle=1" value="A/D" vertex="1">
+          <mxGeometry height="90" width="200" x="750" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-26" parent="i5n20m3AdK9X5PLWG0Ga-7" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fad9d5;strokeColor=#ae4132;strokeWidth=2;fontStyle=1" value="IC giải mã ADC 24-bit chuyên dụng HX711" vertex="1">
+          <mxGeometry height="40" width="140" x="30" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-8" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#a20025;strokeColor=#6F0000;fontColor=#ffffff;strokeWidth=2;fontStyle=1" value="Hệ thống máy tính" vertex="1">
+          <mxGeometry height="90" width="200" x="970" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-25" parent="i5n20m3AdK9X5PLWG0Ga-8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a20025;fontColor=#ffffff;strokeColor=#6F0000;strokeWidth=2;fontStyle=1" value="Bo mạch vi xử lý ESP32 DevKit V1" vertex="1">
+          <mxGeometry height="40" width="140" x="30" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-9" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fa6800;fontColor=#000000;strokeColor=#C73500;strokeWidth=2;fontStyle=1" value="Giao tiếp thời gian thực&amp;nbsp;" vertex="1">
+          <mxGeometry height="210" width="200" x="750" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-21" parent="i5n20m3AdK9X5PLWG0Ga-9" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0a30a;fontColor=#000000;strokeColor=#BD7000;strokeWidth=2;fontStyle=1" value="Khâu biến đổi Analog-to-Digital (A/D)" vertex="1">
+          <mxGeometry height="40" width="130" x="35" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-22" parent="i5n20m3AdK9X5PLWG0Ga-9" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a0522d;fontColor=#ffffff;strokeColor=#6D1F00;strokeWidth=2;fontStyle=1" value="Khâu biến đổi Digital-to-Analog (D/A hoặc tương đương)" vertex="1">
+          <mxGeometry height="50" width="130" x="35" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-23" parent="i5n20m3AdK9X5PLWG0Ga-9" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0a30a;fontColor=#000000;strokeColor=#BD7000;strokeWidth=2;fontStyle=1" value="Khâu xử lý ngắt lấy mẫu (Hardware Interrupt)" vertex="1">
+          <mxGeometry height="50" width="130" x="35" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-28" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#647687;fontColor=#ffffff;strokeColor=#314354;strokeWidth=2;fontStyle=1" value="Hệ cơ điện" vertex="1">
+          <mxGeometry height="40" width="130" x="325" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-29" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;strokeWidth=2;fontStyle=1" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="30" y="590" as="sourcePoint" />
+            <mxPoint x="30" y="30" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-30" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;strokeWidth=2;fontStyle=1" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="30" y="30" as="sourcePoint" />
+            <mxPoint x="1210" y="20" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-31" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;strokeWidth=2;fontStyle=1" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="30" y="590" as="sourcePoint" />
+            <mxPoint x="1216" y="586" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-32" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;strokeWidth=2;fontStyle=1" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1214" y="587" as="sourcePoint" />
+            <mxPoint x="1210" y="20" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i5n20m3AdK9X5PLWG0Ga-34" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontStyle=1" value="&lt;span&gt;Hệ thống chiết xuất đồ uống thông minh&lt;/span&gt;" vertex="1">
+          <mxGeometry height="44" width="120" x="550" y="-23" as="geometry" />
+        </mxCell>
+        <mxCell id="1XZW72ARcM5fusYtoHKn-1" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=27;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontStyle=1" value="Hệ thống thông tin" vertex="1">
+          <mxGeometry height="288" width="200" x="-217" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="1XZW72ARcM5fusYtoHKn-2" parent="1XZW72ARcM5fusYtoHKn-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a0522d;fontColor=#ffffff;strokeColor=#6D1F00;strokeWidth=2;fontStyle=1" value="Mô hình hóa / Mô phỏng" vertex="1">
+          <mxGeometry height="40" width="130" x="39" y="41" as="geometry" />
+        </mxCell>
+        <mxCell id="1XZW72ARcM5fusYtoHKn-3" parent="1XZW72ARcM5fusYtoHKn-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a0522d;fontColor=#ffffff;strokeColor=#6D1F00;strokeWidth=2;fontStyle=1" value="Điều khiển tự động" vertex="1">
+          <mxGeometry height="40" width="130" x="39" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="1XZW72ARcM5fusYtoHKn-4" parent="1XZW72ARcM5fusYtoHKn-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a0522d;fontColor=#ffffff;strokeColor=#6D1F00;strokeWidth=2;fontStyle=1" value="Tối ưu hóa" vertex="1">
+          <mxGeometry height="40" width="130" x="39" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="1XZW72ARcM5fusYtoHKn-5" parent="1XZW72ARcM5fusYtoHKn-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a0522d;fontColor=#ffffff;strokeColor=#6D1F00;strokeWidth=2;fontStyle=1" value="Quản lý tiến trình &amp;amp; Giao tiếp (HMI / Cyber Layer)" vertex="1">
+          <mxGeometry height="56" width="130" x="39" y="212" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

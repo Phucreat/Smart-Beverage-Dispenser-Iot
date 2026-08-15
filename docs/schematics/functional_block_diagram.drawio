@@ -1,0 +1,211 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="2q_2f7LjrSp4UKI2NeVf">
+    <mxGraphModel dx="1884" dy="857" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=2;fillColor=#1ba1e2;fontColor=#ffffff;strokeColor=#006EAF;fontStyle=1" value="HỆ THỐNG CHIẾT XUẤT ĐỒ UỐNG THÔNG MINH" vertex="1">
+          <mxGeometry height="150" width="150" x="420" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#6a00ff;fontColor=#ffffff;strokeColor=#3700CC;fontStyle=1" value="Phân hệ Vật lý và Thu thập dữ liệu (Physical &amp;amp; Sensor Fusion Layer)" vertex="1">
+          <mxGeometry height="80" width="150" x="300" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-7" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-5" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-1" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="450" y="370" as="sourcePoint" />
+            <mxPoint x="450" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#0050ef;fontColor=#ffffff;strokeColor=#001DBC;fontStyle=1" value="PHÂN HỆ ĐIỀU KHIỂN NHÚNG THỜI GIAN THỰC (Embedded Control Layer - ESP32)" vertex="1">
+          <mxGeometry height="80" width="150" x="220" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#60a917;fontColor=#ffffff;strokeColor=#2D7600;fontStyle=1" value="PHÂN HỆ GIAO TIẾP NGƯỜI - MÁY TẠI CHỖ (Local HMI Layer)" vertex="1">
+          <mxGeometry height="80" width="150" x="560" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#e51400;fontColor=#ffffff;strokeColor=#B20000;fontStyle=1" value="Phân hệ Cổng truyền thông đồng bộ (IoT Cyber Gateway Layer)" vertex="1">
+          <mxGeometry height="80" width="150" x="400" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#f0a30a;fontColor=#000000;strokeColor=#BD7000;" value="Phân hệ Giám sát và Quản trị trung tâm (Cyber Cloud Layer - Web Dashboard)" vertex="1">
+          <mxGeometry height="80" width="150" x="590" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-12" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-9" style="endArrow=none;html=1;rounded=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-1" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="450" y="370" as="sourcePoint" />
+            <mxPoint x="500" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-13" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-8" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;strokeWidth=2;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="YBQCxK4wZ2qvGRL0AIO6-1" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="450" y="370" as="sourcePoint" />
+            <mxPoint x="410" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-14" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-10" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.293;entryY=0.947;entryDx=0;entryDy=0;strokeWidth=2;entryPerimeter=0;" target="YBQCxK4wZ2qvGRL0AIO6-1" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="450" y="370" as="sourcePoint" />
+            <mxPoint x="500" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-15" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-11" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.993;entryY=0.627;entryDx=0;entryDy=0;strokeWidth=2;entryPerimeter=0;" target="YBQCxK4wZ2qvGRL0AIO6-1" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="450" y="370" as="sourcePoint" />
+            <mxPoint x="500" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-18" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#bac8d3;strokeColor=#23445d;" value="Khâu giám sát dòng chảy tích lũy (Cảm biến Hall YF-S401)" vertex="1">
+          <mxGeometry height="70" width="130" x="390" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-19" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-5" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-18" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="360" y="140" as="sourcePoint" />
+            <mxPoint x="410" y="100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-21" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#e3c800;fontColor=#000000;strokeColor=#B09500;" value="Khâu kiểm tra điều kiện biên hình học (Cảm biến siêu âm HC-SR04)" vertex="1">
+          <mxGeometry height="80" width="145" x="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-22" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#d0cee2;strokeColor=#56517e;" value="Khâu đo lường và phân loại tải trọng tĩnh (Cảm biến Loadcell HX711)" vertex="1">
+          <mxGeometry height="70" width="215" x="50" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-23" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-5" style="endArrow=none;html=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.25;exitY=0;exitDx=0;exitDy=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-21" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="250" y="170" as="sourcePoint" />
+            <mxPoint x="300" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-24" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-22" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-5" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="240" y="210" as="sourcePoint" />
+            <mxPoint x="290" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-25" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#fa6800;fontColor=#000000;strokeColor=#C73500;" value="Khâu kiểm tra điều kiện biên hình học (Cảm biến siêu âm HC-SR04)" vertex="1">
+          <mxGeometry height="80" width="145" x="30" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-26" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#76608a;fontColor=#ffffff;strokeColor=#432D57;" value="Khâu kiểm tra điều kiện biên hình học (Cảm biến siêu âm HC-SR04)" vertex="1">
+          <mxGeometry height="80" width="145" x="30" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-27" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#f8cecc;strokeColor=#b85450;" value="Khâu kiểm tra điều kiện biên hình học (Cảm biến siêu âm HC-SR04)" vertex="1">
+          <mxGeometry height="80" width="145" x="30" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-28" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;" value="Khâu kiểm tra điều kiện biên hình học (Cảm biến siêu âm HC-SR04)" vertex="1">
+          <mxGeometry height="80" width="145" x="200" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-29" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-25" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-8" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="180" y="270" as="sourcePoint" />
+            <mxPoint x="230" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-30" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-26" style="endArrow=none;html=1;rounded=0;entryX=-0.013;entryY=0.425;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.966;exitY=0.375;exitDx=0;exitDy=0;exitPerimeter=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-8" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="150" y="350" as="sourcePoint" />
+            <mxPoint x="200" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-31" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-27" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=0.067;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-8" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="170" y="400" as="sourcePoint" />
+            <mxPoint x="220" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-32" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-28" style="endArrow=none;html=1;rounded=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-8" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="220" y="410" as="sourcePoint" />
+            <mxPoint x="270" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-33" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#a20025;fontColor=#ffffff;strokeColor=#6F0000;" value="Khối duy trì liên kết mạng bảo mật (WiFi Client Secure)" vertex="1">
+          <mxGeometry height="80" width="180" x="220" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-34" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#0050ef;fontColor=#ffffff;strokeColor=#001DBC;" value="Khối truyền phát bản tin phi tập trung (MQTT Client)" vertex="1">
+          <mxGeometry height="80" width="160" x="410" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-35" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#6a00ff;fontColor=#ffffff;strokeColor=#3700CC;" value="Khối cấu trúc dữ liệu và tuần tự hóa (JSON Parser &amp;amp; Serializer)" vertex="1">
+          <mxGeometry height="80" width="185" x="595" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-36" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-33" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-10" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="400" y="570" as="sourcePoint" />
+            <mxPoint x="450" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-37" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-34" style="endArrow=none;html=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-10" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="410" y="575" as="sourcePoint" />
+            <mxPoint x="460" y="525" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-38" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-10" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-35" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="590" y="530" as="sourcePoint" />
+            <mxPoint x="640" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-39" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#dae8fc;gradientColor=#7ea6e0;strokeColor=#6c8ebf;" value="Khối cấu trúc dữ liệu và tuần tự hóa (JSON Parser &amp;amp; Serializer)" vertex="1">
+          <mxGeometry height="60" width="185" x="800" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-40" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#fad7ac;strokeColor=#b46504;" value="Khối cấu trúc dữ liệu và tuần tự hóa (JSON Parser &amp;amp; Serializer)" vertex="1">
+          <mxGeometry height="60" width="185" x="800" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-41" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#e51400;fontColor=#ffffff;strokeColor=#B20000;" value="Khối cấu trúc dữ liệu và tuần tự hóa (JSON Parser &amp;amp; Serializer)" vertex="1">
+          <mxGeometry height="60" width="185" x="800" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-42" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#647687;fontColor=#ffffff;strokeColor=#314354;" value="Khối cấu trúc dữ liệu và tuần tự hóa (JSON Parser &amp;amp; Serializer)" vertex="1">
+          <mxGeometry height="60" width="185" x="800" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-43" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-11" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-39" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="750" y="330" as="sourcePoint" />
+            <mxPoint x="800" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-44" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-11" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-40" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="760" y="430" as="sourcePoint" />
+            <mxPoint x="810" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-45" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-41" style="endArrow=none;html=1;rounded=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.375;exitDx=0;exitDy=0;exitPerimeter=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-11" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="730" y="465" as="sourcePoint" />
+            <mxPoint x="780" y="415" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-46" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-42" style="endArrow=none;html=1;rounded=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0.022;exitY=0.363;exitDx=0;exitDy=0;exitPerimeter=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-11" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="798" y="510" as="sourcePoint" />
+            <mxPoint x="740" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-47" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#cdeb8b;strokeColor=#36393d;" value="Khối cấu trúc dữ liệu và tuần tự hóa (JSON Parser &amp;amp; Serializer)" vertex="1">
+          <mxGeometry height="60" width="185" x="572.5" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-48" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#ffcccc;strokeColor=#36393d;" value="Khối cấu trúc dữ liệu và tuần tự hóa (JSON Parser &amp;amp; Serializer)" vertex="1">
+          <mxGeometry height="60" width="185" x="750" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-49" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#ffcd28;strokeColor=#d79b00;gradientColor=#ffa500;" value="Khối cấu trúc dữ liệu và tuần tự hóa (JSON Parser &amp;amp; Serializer)" vertex="1">
+          <mxGeometry height="60" width="185" x="757.5" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-51" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-9" style="endArrow=none;html=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-47" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="640" y="160" as="sourcePoint" />
+            <mxPoint x="690" y="110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-52" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-9" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-48" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="710" y="190" as="sourcePoint" />
+            <mxPoint x="760" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YBQCxK4wZ2qvGRL0AIO6-53" edge="1" parent="1" source="YBQCxK4wZ2qvGRL0AIO6-9" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;strokeWidth=2;" target="YBQCxK4wZ2qvGRL0AIO6-49" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="710" y="280" as="sourcePoint" />
+            <mxPoint x="760" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
